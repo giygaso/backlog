@@ -413,6 +413,13 @@ html[data-th=atari] body::before{content:"";position:fixed;left:0;right:0;top:0;
 html[data-th=atari] aside{background:repeating-linear-gradient(90deg,#5b3417 0 6px,#6c3f1c 6px 9px,#4c2b12 9px 14px,#5f3718 14px 17px);border-right:5px solid #000;padding-top:34px}
 html[data-th=atari] aside .nv{background:#000000a8;color:#ffd27a;margin-bottom:3px}html[data-th=atari] aside .nv.on{background:#ff8a1f;color:#1a0d00;box-shadow:none}html[data-th=atari] aside .logo{color:#ffd27a;text-shadow:0 2px 0 #000}html[data-th=atari] aside small{color:#e8c690}
 html[data-th=atari] .nv,html[data-th=atari] .btn,html[data-th=atari] .chip,html[data-th=atari] .in,html[data-th=atari] .sc,html[data-th=atari] .pn,html[data-th=atari] .cov{border-radius:0}html[data-th=atari] .cov{border:3px solid #000;box-shadow:4px 4px 0 #ff8a1f}
+
+/* ===== Todos los juegos + campos obligatorios ===== */
+.fgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}
+.fgr label{margin:0 0 5px}.fgr .in{width:100%}
+.rq{display:none;color:var(--rd);font-style:normal;font-weight:700}
+#dlg.kg .rq{display:inline}
+dialog .bad,.drop.bad{border-color:var(--rd)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--rd) 22%,transparent)}
 </style>
 </head>
 <body>
@@ -421,6 +428,7 @@ html[data-th=atari] .nv,html[data-th=atari] .btn,html[data-th=atari] .chip,html[
   <div class="logo"><i id="lg" title="Clic: cambiar foto · Clic derecho: quitarla">J</i><input type="file" id="lgf" accept="image/*" class="hide"><div>Jueguiños 🧌<small id="ys">2027</small></div></div>
   <div class="yr"><button class="btn" id="yp" title="Año anterior">‹</button><b id="yv">2027</b><button class="btn" id="yn" title="Año siguiente">›</button></div>
   <button class="nv on" data-v="bl">Inicio <b id="nb">0</b></button>
+  <button class="nv" data-v="al">Todos los juegos <b id="na">0</b></button>
   <button class="nv" data-v="ca">Calendario de lanzamientos <b id="nr">0</b></button>
   <button class="nv" data-v="tl">Tier list</button>
   <button class="nv zg hide" id="nvz" data-v="zu">🏆 Zula Awards <span id="zyl"></span></button>
@@ -443,6 +451,23 @@ html[data-th=atari] .nv,html[data-th=atari] .btn,html[data-th=atari] .chip,html[
   <div class="stats" id="sts"></div>
   <div class="chips" id="flt"></div>
   <div class="grid" id="gr"></div>
+</section>
+<section id="al" class="hide">
+  <div class="top">
+    <h2>Todos los juegos</h2>
+    <input class="in" type="search" id="aq" placeholder="Buscar…" style="width:200px">
+    <button class="btn" id="afb">⚙ Filtrar</button>
+  </div>
+  <div class="pn hide" id="afp">
+    <div class="fgr">
+      <div><label>Filtrar por</label><select class="in" id="am"><option value="">Sin filtro</option><option value="y">Año</option><option value="g">Género</option><option value="a">Orden alfabético</option></select></div>
+      <div id="avw" class="hide"><label id="avl">Valor</label><select class="in" id="av"></select></div>
+      <div><button class="btn" id="acl" style="width:100%">Limpiar filtros</button></div>
+    </div>
+  </div>
+  <div class="stats" id="ast"></div>
+  <p class="zsb" id="acn"></p>
+  <div class="grid" id="agr"></div>
 </section>
 <section id="ca" class="hide">
   <div class="top"><h2>Calendario de lanzamientos</h2><button class="btn p" id="addR">+ Añadir lanzamiento</button></div>
@@ -484,8 +509,8 @@ html[data-th=atari] .nv,html[data-th=atari] .btn,html[data-th=atari] .chip,html[
 
 <dialog id="dlg">
   <h3 id="dt"></h3>
-  <label>Título</label><input id="f-t" maxlength="80" autocomplete="off">
-  <label>Carátula</label>
+  <label>Título <i class="rq">*</i></label><input id="f-t" maxlength="80" autocomplete="off">
+  <label>Carátula <i class="rq">*</i></label>
   <div class="drop" id="drop">
     <div class="cov" id="pre"></div>
     <div style="flex:1">
@@ -501,10 +526,10 @@ html[data-th=atari] .nv,html[data-th=atari] .btn,html[data-th=atari] .chip,html[
   </div>
   <div id="fr"><label>Fecha de lanzamiento</label><input type="date" id="f-d" min="2027-01-01" max="2027-12-31"></div>
   <div class="two" id="fflags" style="margin-top:12px"><button type="button" class="tgl" id="f-lz">🚀 Lanzamiento de <span id="lzy"></span></button><button type="button" class="tgl" id="f-fr">👥 Jugado con amigos</button></div>
-  <label>Plataforma</label><input id="f-p" placeholder="PC, PS5, Switch 2…" maxlength="40">
-  <label>Género</label><input id="f-g" list="gl" placeholder="RPG, Shooter, Plataformas…" maxlength="30" autocomplete="off"><datalist id="gl"></datalist>
-  <div id="fnota"><label>Nota (0–100)</label><input type="number" id="f-nt" min="0" max="100" placeholder="Sin nota todavía"></div>
-  <label>Notas</label><textarea id="f-n" rows="2"></textarea>
+  <label>Plataforma <i class="rq">*</i></label><input id="f-p" placeholder="PC, PS5, Switch 2…" maxlength="40">
+  <label>Género <i class="rq">*</i></label><input id="f-g" list="gl" placeholder="RPG, Shooter, Plataformas…" maxlength="30" autocomplete="off"><datalist id="gl"></datalist>
+  <div id="fnota"><label>Nota (0–100) <i class="rq" id="nq">*</i></label><input type="number" id="f-nt" min="0" max="100" placeholder="0–100"></div>
+  <label>Notas <i class="rq">*</i></label><textarea id="f-n" rows="2"></textarea>
   <div class="acts">
     <button class="btn d hide" id="del" type="button">Eliminar</button>
     <button class="btn hide" id="toBl" type="button">Pasar al backlog</button>
@@ -566,8 +591,8 @@ const fdate=d=>`${+d.slice(8)} ${MES[+d.slice(5,7)-1].toLowerCase()}`;
 function go(v){
   if(v==='zu'&&!TDONE()){toast('Completa la tier list para desbloquear los Zula Awards.');v='bl'}
   document.querySelectorAll('.nv[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
-  $('#bl').classList.toggle('hide',v!=='bl');$('#ca').classList.toggle('hide',v!=='ca');$('#tl').classList.toggle('hide',v!=='tl');if(v==='tl')renderTl();$('#ru').classList.toggle('hide',v!=='ru');if(v==='ru')renderRu();$('#tm').classList.toggle('hide',v!=='tm');if(v==='tm')renderTh();$('#zu').classList.toggle('hide',v!=='zu');if(v==='zu'){zs='intro';zmo=false;renderZ()}if(v==='zu')document.documentElement.dataset.zu=1;else{delete document.documentElement.dataset.zu;delete document.documentElement.dataset.zf;$('#zmenu').classList.add('hide')}if(v==='ca')todayShow();document.title='Jueguiños 🧌 - '+({bl:'Inicio',ca:'Calendario',tl:'Tierlist',ru:'Ruleta',tm:'Temas',zu:'Zula Awards'}[v]);
-  try{location.hash=v==='zu'?'zula':v==='ca'?'calendario':v==='tl'?'tierlist':v==='ru'?'ruleta':v==='tm'?'temas':'backlog'}catch(e){}
+  $('#bl').classList.toggle('hide',v!=='bl');$('#al').classList.toggle('hide',v!=='al');if(v==='al')renderAl();$('#ca').classList.toggle('hide',v!=='ca');$('#tl').classList.toggle('hide',v!=='tl');if(v==='tl')renderTl();$('#ru').classList.toggle('hide',v!=='ru');if(v==='ru')renderRu();$('#tm').classList.toggle('hide',v!=='tm');if(v==='tm')renderTh();$('#zu').classList.toggle('hide',v!=='zu');if(v==='zu'){zs='intro';zmo=false;renderZ()}if(v==='zu')document.documentElement.dataset.zu=1;else{delete document.documentElement.dataset.zu;delete document.documentElement.dataset.zf;$('#zmenu').classList.add('hide')}if(v==='ca')todayShow();document.title='Jueguiños 🧌 - '+({bl:'Inicio',al:'Todos los juegos',ca:'Calendario',tl:'Tierlist',ru:'Ruleta',tm:'Temas',zu:'Zula Awards'}[v]);
+  try{location.hash=v==='al'?'todos':v==='zu'?'zula':v==='ca'?'calendario':v==='tl'?'tierlist':v==='ru'?'ruleta':v==='tm'?'temas':'backlog'}catch(e){}
 }
 document.querySelectorAll('.nv[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
@@ -577,7 +602,7 @@ function renderBl(){
   const q=$('#q').value.toLowerCase(),so=$('#so').value;
   const G=S.games.filter(g=>(g.y||2027)===Y||(g.st==='pend'&&(g.y||2027)<Y)),n=k=>G.filter(g=>g.st===k).length,tot=G.length,done=n('done');
   const act=tot,dr=n('drop'),pct=act?Math.round(done/act*100):0,rt=G.filter(g=>g.nt!==''&&g.nt!=null),avg=rt.length?Math.round(rt.reduce((a,g)=>a+g.nt,0)/rt.length):'–';
-  $('#nb').textContent=tot;$('#nr').textContent=S.rel.filter(r=>r.d.startsWith(Y+'-')).length;
+  $('#nb').textContent=tot;$('#na').textContent=S.games.filter(g=>g.st==='done').length;if(!$('#al').classList.contains('hide'))renderAl();$('#nr').textContent=S.rel.filter(r=>r.d.startsWith(Y+'-')).length;
   renderNt();$('#nvz').classList.toggle('hide',!TDONE());$('#zyl').textContent=Y;$('#addG').classList.toggle('hide',LOCK());$('#addR').classList.toggle('hide',LOCK());$('#yv').textContent=Y;$('#ys').textContent=Y;$('#bt').textContent='Inicio '+Y;$('#yp').disabled=Y<=2024;$('#yn').disabled=Y>=(DBG?2040:maxY());
   $('#lg').innerHTML=S.logo?`<img src="${S.logo}" alt="">`:'J';
   $('#sts').innerHTML=`<div class="sc"><span>Total</span><b>${tot}</b></div><div class="sc"><span>Jugando</span><b>${n('play')}</b></div><div class="sc"><span>Completados</span><b>${done}</b></div><div class="sc"><span>Nota media</span><b>${avg}</b></div><div class="sc"><span>Progreso ${Y}</span><b>${pct}%</b><div class="pb"><div class="sg-d" style="width:${act?done/act*100:0}%"></div><div class="sg-x" style="width:${act?dr/act*100:0}%"></div></div><small style="display:block;margin-top:6px;color:var(--mu);font-size:11px">${done} completados · ${dr} dropeados de ${act}</small></div>`;
@@ -595,12 +620,56 @@ function renderBl(){
 }
 $('#q').oninput=renderBl;$('#so').onchange=renderBl;
 
+/* Todos los juegos (completados de todos los años) */
+let AF={m:'',v:''};
+function renderAl(){
+  const G=S.games,n=k=>G.filter(g=>g.st===k).length,tot=G.length,done=n('done'),dr=n('drop'),
+    pct=tot?Math.round(done/tot*100):0,rt=G.filter(g=>g.nt!==''&&g.nt!=null),
+    avg=rt.length?Math.round(rt.reduce((a,g)=>a+g.nt,0)/rt.length):'–',D=G.filter(g=>g.st==='done');
+  $('#ast').innerHTML=`<div class="sc"><span>Total</span><b>${tot}</b></div><div class="sc"><span>Jugando</span><b>${n('play')}</b></div><div class="sc"><span>Completados</span><b>${done}</b></div><div class="sc"><span>Nota media</span><b>${avg}</b></div><div class="sc"><span>Progreso global</span><b>${pct}%</b><div class="pb"><div class="sg-d" style="width:${tot?done/tot*100:0}%"></div><div class="sg-x" style="width:${tot?dr/tot*100:0}%"></div></div><small style="display:block;margin-top:6px;color:var(--mu);font-size:11px">${done} completados · ${dr} dropeados de ${tot}</small></div>`;
+  const yrs=[...new Set(D.map(g=>g.y||2027))].sort((a,b)=>b-a),gm={};
+  D.forEach(g=>{if(g.ge&&!gm[gk(g.ge)])gm[gk(g.ge)]=gname(g.ge)});
+  const gen=Object.entries(gm).sort((a,b)=>a[1].localeCompare(b[1],'es')),noG=D.some(g=>!g.ge);
+  // opciones del segundo selector según el filtro elegido
+  let opts='';
+  if(AF.m==='y'){if(AF.v&&!yrs.includes(+AF.v))AF.v='';opts='<option value="">Todos los años</option>'+yrs.map(y=>`<option value="${y}">${y}</option>`).join('')}
+  else if(AF.m==='g'){if(AF.v&&AF.v!=='_none'&&!gm[AF.v])AF.v='';if(AF.v==='_none'&&!noG)AF.v='';opts='<option value="">Todos los géneros</option>'+gen.map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('')+(noG?'<option value="_none">Sin género</option>':'')}
+  else if(AF.m==='a'){if(AF.v!=='za')AF.v='az';opts='<option value="az">A → Z</option><option value="za">Z → A</option>'}
+  $('#am').value=AF.m;$('#avw').classList.toggle('hide',!AF.m);
+  $('#avl').textContent={y:'Año',g:'Género',a:'Sentido'}[AF.m]||'';
+  $('#av').innerHTML=opts;$('#av').value=AF.v;
+  $('#afb').textContent='⚙ Filtrar'+(AF.m?' (1)':'');$('#afb').classList.toggle('p',!!AF.m);
+  const q=$('#aq').value.toLowerCase();
+  let l=D.filter(g=>(g.t+' '+(g.ge||'')).toLowerCase().includes(q)).slice().reverse();
+  if(AF.m==='y'&&AF.v)l=l.filter(g=>(g.y||2027)==AF.v);
+  if(AF.m==='g'&&AF.v)l=l.filter(g=>AF.v==='_none'?!g.ge:gk(g.ge)===AF.v);
+  const card=g=>`<div class="g st-done" data-id="${g.id}"><div class="cov">${cv(g.c,g.t)}<span class="tag">${ST[g.st]}</span>${g.pf?`<span class="pfb">${esc(g.pf)}</span>`:''}${rate(g.nt)}</div><div class="gt"><b>${esc(g.t)}</b><span>${['📅 '+(g.y||2027),g.ge?'🏷 '+esc(gname(g.ge)):'',g.lz?'🚀 Lanzamiento':'',g.fr?'👥 Con amigos':''].filter(Boolean).join(' · ')}</span></div></div>`;
+  // grupos: sin filtro => lista plana sin títulos
+  const grp=(key,lab,ord)=>{const m=new Map();l.forEach(g=>{const k=key(g);if(!m.has(k))m.set(k,[]);m.get(k).push(g)});return [...m.entries()].sort(ord).map(([k,a])=>`<div class="gh">${lab(k)} - ${a.length}</div>`+a.map(card).join('')).join('')};
+  let h;
+  if(AF.m==='y')h=grp(g=>g.y||2027,k=>k,(a,b)=>b[0]-a[0]);
+  else if(AF.m==='g')h=grp(g=>g.ge?gname(g.ge):'',k=>k||'Sin género',(a,b)=>!a[0]?1:!b[0]?-1:a[0].localeCompare(b[0],'es'));
+  else if(AF.m==='a'){const z=AF.v==='za';l.sort((a,b)=>a.t.localeCompare(b.t,'es')*(z?-1:1));h=grp(g=>(g.t.trim()[0]||'#').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),k=>k,(a,b)=>0)}
+  else h=l.map(card).join('');
+  $('#acn').textContent=l.length===D.length?D.length+(D.length===1?' juego completado':' juegos completados'):l.length+' de '+D.length+' juegos completados';
+  $('#agr').innerHTML=l.length?h:`<div class="empty">${D.length?'Ningún juego coincide con los filtros.':'Todavía no has completado ningún juego.'}</div>`;
+  $('#agr').querySelectorAll('.g').forEach(e=>e.onclick=()=>{
+    const g=S.games.find(x=>x.id===e.dataset.id);if(!g)return;
+    Y=Math.max(2024,Math.min(DBG?2040:maxY(),g.y||2027));S.yr=Y;save();filt='all';month=0;go('bl');renderBl();renderCal();toast('Año '+Y);
+  });
+}
+$('#afb').onclick=()=>$('#afp').classList.toggle('hide');
+$('#aq').oninput=renderAl;
+$('#am').onchange=()=>{AF.m=$('#am').value;AF.v='';renderAl()};
+$('#av').onchange=()=>{AF.v=$('#av').value;renderAl()};
+$('#acl').onclick=()=>{AF={m:'',v:''};renderAl()};
+
 /* Calendario */
 function row(r,btn){return `<div class="ri" data-id="${r.id}"><div class="th">${cv(r.c,r.t)}</div><div class="t"><b>${esc(r.t)}</b><span>${fdate(r.d)}${r.p?' · '+esc(r.p):''}</span></div>${btn&&!LOCK()?'<button class="btn sm" data-add="'+r.id+'">+ Backlog</button>':''}</div>`}
 function bindRows(el){
   el.querySelectorAll('.ri').forEach(e=>e.onclick=ev=>{
     const a=ev.target.closest('[data-add]');const r=S.rel.find(x=>x.id===e.dataset.id);
-    if(a){S.games.push({id:uid(),y:Y,t:r.t,c:r.c,st:'pend',n:r.n||'',pf:r.p||'',lz:true,fr:false,ps:Date.now(),ge:r.ge||''});save();renderBl();toast('«'+r.t+'» añadido a tu backlog.')}
+    if(a){addFromRel(r)}
     else openForm('r',r);
   });
 }
@@ -634,26 +703,31 @@ $('#nx').onclick=()=>{month++;renderCal()};
 
 /* Formulario */
 const dlg=$('#dlg');
-function setCover(c){cover=c;$('#pre').innerHTML=cv(c,$('#f-t').value)}
+function setCover(c){cover=c;if(c)$('#drop').classList.remove('bad');$('#pre').innerHTML=cv(c,$('#f-t').value)}
+function clearBad(){dlg.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'))}
+dlg.addEventListener('input',e=>e.target.classList.remove('bad'));
+function updNota(){const s=$('#f-s').value,g=!!cur&&cur.kind==='g';$('#fnota').classList.toggle('hide',!g||s==='pend');$('#nq').classList.toggle('hide',!(s==='done'||s==='drop'))}
+$('#f-s').onchange=updNota;
+function addFromRel(r){openForm('g',null,null,{t:r.t,c:r.c,pf:r.p,ge:r.ge,n:r.n,lz:true});toast('Completa todos los datos para añadirlo al backlog.')}
 $('#f-t').oninput=()=>{if(!cover)setCover('')};
 let fl={lz:false,fr:false};
 function setFl(){$('#f-lz').classList.toggle('on',fl.lz);$('#f-fr').classList.toggle('on',fl.fr)}
 $('#f-lz').onclick=()=>{fl.lz=!fl.lz;setFl()};$('#f-fr').onclick=()=>{fl.fr=!fl.fr;setFl()};
-function openForm(kind,it,date){
+function openForm(kind,it,date,pre){
   if(LOCK())return toast('El año '+Y+' está concluido: solo lectura 🔒');
-  cur={kind,it};
+  cur={kind,it};const P=it||pre||null;
   $('#dt').textContent=(it?'Editar ':'Añadir ')+(kind==='g'?'juego':'lanzamiento');
   $('#fg').classList.toggle('hide',kind!=='g');$('#fr').classList.toggle('hide',kind!=='r');$('#fnota').classList.toggle('hide',kind!=='g');
   $('#del').classList.toggle('hide',!it);$('#toBl').classList.toggle('hide',!(it&&kind==='r'));
-  $('#f-t').value=it?it.t:'';$('#f-n').value=it?it.n||'':'';
+  $('#f-t').value=P?P.t:'';$('#f-n').value=P?P.n||'':'';
   $('#f-s').value=it&&it.st||'pend';$('#f-nt').value=it&&it.nt!=null?it.nt:'';
   $('#f-d').value=it&&it.d||date||`${Y}-${pad(month+1)}-01`;$('#f-d').min=Y+'-01-01';$('#f-d').max=Y+'-12-31';
-  $('#f-p').value=it?(kind==='g'?it.pf:it.p)||'':'';
-  $('#f-g').value=it&&it.ge?gname(it.ge):'';
+  $('#f-p').value=P?(kind==='g'?P.pf:P.p)||'':'';
+  $('#f-g').value=P&&P.ge?gname(P.ge):'';
   {const m={};S.games.forEach(g=>{if(g.ge&&!m[gk(g.ge)])m[gk(g.ge)]=gname(g.ge)});$('#gl').innerHTML=Object.values(m).map(n=>`<option value="${esc(n)}">`).join('')}
-  setCover(it?it.c||'':'');
-  fl.lz=it&&kind==='g'?!!it.lz:false;fl.fr=it&&kind==='g'?!!it.fr:false;setFl();$('#fflags').classList.toggle('hide',kind!=='g');$('#lzy').textContent=Y;
-  dlg.showModal();$('#f-t').focus();
+  setCover(P?P.c||'':'');
+  fl.lz=P&&kind==='g'?!!P.lz:false;fl.fr=P&&kind==='g'?!!P.fr:false;setFl();$('#fflags').classList.toggle('hide',kind!=='g');$('#lzy').textContent=Y;
+  dlg.classList.toggle('kg',kind==='g');clearBad();updNota();dlg.showModal();$('#f-t').focus();
 }
 $('#addG').onclick=()=>openForm('g');
 $('#addR').onclick=()=>openForm('r');
@@ -682,10 +756,22 @@ document.addEventListener('paste',e=>{
 });
 $('#sv').onclick=()=>{
   const t=$('#f-t').value.trim();
-  if(!t)return toast('Pon un título.');
+  if(!t&&cur.kind!=='g')return toast('Pon un título.');
   const {kind,it}=cur;
   if(kind==='g'){
-    const o={id:it?it.id:uid(),y:it?(it.y||2027):Y,t,c:cover,st:$('#f-s').value,nt:(v=>v===''?'':Math.max(0,Math.min(100,Math.round(+v))))($('#f-nt').value),pf:$('#f-p').value.trim(),n:$('#f-n').value.trim(),lz:fl.lz,fr:fl.fr,ge:gnorm($('#f-g').value)};
+    const miss=[];clearBad();
+    const need=(ok,el,name)=>{if(!ok){miss.push(name);el.classList.add('bad')}};
+    need(t,$('#f-t'),'título');
+    need(cover,$('#drop'),'carátula');
+    need($('#f-p').value.trim(),$('#f-p'),'plataforma');
+    need(gnorm($('#f-g').value),$('#f-g'),'género');
+    const st=$('#f-s').value,nv=$('#f-nt').value;
+    if(st==='done'||st==='drop')need(nv!==''&&!isNaN(+nv),$('#f-nt'),'nota');
+    need($('#f-n').value.trim(),$('#f-n'),'notas');
+    if(miss.length)return toast('Faltan datos obligatorios: '+miss.join(', ')+'.');
+  }
+  if(kind==='g'){
+    const o={id:it?it.id:uid(),y:it?(it.y||2027):Y,t,c:cover,st:$('#f-s').value,nt:$('#f-s').value==='pend'?'':(v=>v===''?'':Math.max(0,Math.min(100,Math.round(+v))))($('#f-nt').value),pf:$('#f-p').value.trim(),n:$('#f-n').value.trim(),lz:fl.lz,fr:fl.fr,ge:gnorm($('#f-g').value)};
     if(it&&(it.y||2027)<Y)o.y=o.st==='pend'?it.y:Y;
     if(o.st==='pend')o.ps=it&&it.st==='pend'&&pendSince(it)?pendSince(it):Date.now();
     it?Object.assign(it,o):S.games.push(o);
@@ -705,10 +791,7 @@ $('#del').onclick=()=>{
   kind==='g'?S.games=S.games.filter(g=>g!==it):S.rel=S.rel.filter(r=>r!==it);
   save();dlg.close();renderBl();renderCal();
 };
-$('#toBl').onclick=()=>{
-  const r=cur.it;S.games.push({id:uid(),y:Y,t:r.t,c:r.c,st:'pend',n:r.n||'',pf:r.p||'',lz:true,fr:false,ps:Date.now(),ge:r.ge||''});
-  save();dlg.close();renderBl();toast('«'+r.t+'» añadido a tu backlog.');
-};
+$('#toBl').onclick=()=>{const r=cur.it;dlg.close();addFromRel(r)};
 
 /* Copia de seguridad */
 const bkd=$('#bkd');
@@ -1015,6 +1098,9 @@ function demo(){
   const G=N.map((t,i)=>({id:'d'+i,y:Y,t,c:'',st:i===11?'drop':i===9?'play':'done',nt:T[i],pf:P[i],n:'',ge:gnorm(GE[i]),lz:i%3!==2,fr:[3,4,8,9,10].includes(i)}));
   ['Silent Hill f','Metroid Prime 4','Resident Evil Requiem'].forEach((t,i)=>G.push({id:'p'+i,y:Y,t,c:'',st:'pend',nt:'',pf:['PS5','Switch 2','PC'][i],n:'',lz:true,fr:false,ps:Date.now()}));
   G.push({id:'p3',y:Y-1,t:'Disco Elysium',c:'',st:'pend',nt:'',pf:'PC',n:'',lz:false,fr:false,ps:Date.now()-8*30.44*864e5});
+  {const NM=['Elden Ring','Hades','Cuphead','Hollow Knight','Outer Wilds','Disco Elysium','Sekiro','Hi-Fi Rush','Forza Horizon 5','Dave the Diver','Cyberpunk 2077','God of War Ragnarök','Tunic','Return of the Obra Dinn','Inscryption','Pizza Tower','Spider-Man 2','Alan Wake 2','Baldur\'s Gate 3','Sea of Stars','Metaphor: ReFantazio','Hi-Fi Rush 2','Dredge','Lies of P','Super Mario Odyssey','Animal Crossing','Portal 2','Doom Eternal','Persona 5 Royal','Ori and the Will of the Wisps','Tetris Effect','Resident Evil 4','Gran Turismo 7','Hogwarts Legacy','Ghost of Tsushima','Death Stranding','Little Nightmares II','Slay the Spire','Monster Hunter Rise','Fez','A Plague Tale','Bloodborne','Control','Ratchet & Clank','Katana Zero','Vampire Survivors','Untitled Goose Game','Mario Wonder','Zelda Tears of the Kingdom','Hogwarts Mystery'],
+   GG=['RPG','Roguelike','Plataformas','Aventura','Carreras','Terror','Cooperativo','Puzle','Shooter','Simulación','Acción','Metroidvania'],PP=['PC','PS5','Switch','Switch 2','PS4','Xbox Series'];
+   NM.forEach((t,i)=>{const y=2024+(i%Math.max(1,Y-2024));if(y>=Y)return;G.push({id:'o'+i,y,t,c:'',st:i%11===0?'drop':i%13===0?'pend':'done',nt:i%13===0?'':40+(i*7)%61,pf:PP[i%PP.length],n:'demo',ge:i%17===0?'':gnorm(GG[i%GG.length]),lz:i%4===0,fr:i%5===0,ps:Date.now()})})}
   const tiers=['S','A','B','C','D'].map((n,i)=>({id:'dt'+i,n,c:TC[i],items:[]}));
   [['d10','d0','d1'],['d2','d5','d6'],['d3','d4','d7'],['d8'],['d9']].forEach((l,i)=>tiers[i].items=l);
   const rel=[['The Witcher 4','05-12','PC'],['Wolverine','09-15','PS5'],['Judas','11-03','PC']].map(([t,d,p],i)=>({id:'r'+i,t,c:'',d:(Y+1)+'-'+d,p,n:'',ge:''}));
@@ -1050,6 +1136,7 @@ if(S.yr>=2024)Y=S.yr;Y=Math.max(2024,Math.min(Y,maxY()));
 if(S.th==='switch')S.th='morado';
 if(S.th)document.documentElement.dataset.th=S.th;document.title='Jueguiños 🧌 - Inicio';
 if(S.games.some(g=>g.st==='idea')){S.games.forEach(g=>{if(g.st==='idea')g.st='pend'});save()}
+if(location.hash==='#todos')go('al');
 if(location.hash==='#calendario')go('ca');
 if(location.hash==='#tierlist')go('tl');
 if(location.hash==='#ruleta')go('ru');
