@@ -420,6 +420,84 @@ html[data-th=atari] .nv,html[data-th=atari] .btn,html[data-th=atari] .chip,html[
 .rq{display:none;color:var(--rd);font-style:normal;font-weight:700}
 #dlg.kg .rq{display:inline}
 dialog .bad,.drop.bad{border-color:var(--rd)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--rd) 22%,transparent)}
+
+/* ===== Horas totales (Todos los juegos) ===== */
+.hrs{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:18px 22px;margin:0 0 16px}
+.hrs .hl span{display:block;color:var(--mu);font-size:13px;font-weight:500}
+.hrs .hl b{display:block;font:700 40px/1.15 "Space Grotesk",Inter,sans-serif}
+.hrs .hl small{color:var(--mu);font-size:12px}
+.hrs .hc{display:flex;align-items:center;gap:16px;min-width:0}
+.hrs .hcw{position:relative;width:84px;flex:none;margin-top:14px}
+.hrs .hcw .cov{width:100%}
+.hrs .hcr{position:absolute;top:-24px;left:50%;transform:translateX(-50%) rotate(-14deg);font-size:34px;filter:drop-shadow(0 3px 8px #0009)}
+.hrs .hct small{display:block;color:var(--mu);font-size:12px}.hrs .hct b{display:block;font-weight:600;font-size:16px}.hrs .hct span{color:var(--mu);font-size:13px}
+
+/* ===== Zula Wrapped ===== */
+#zwo{position:fixed;inset:0;z-index:235;display:none;background:#0b0b10;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#zwo.on{display:block}
+.zwb{position:absolute;left:0;right:0;top:0;display:flex;gap:5px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0;z-index:5}
+.zwb i{flex:1;height:4px;border-radius:4px;background:#ffffff40;overflow:hidden}
+.zwb i.d{background:#fff}
+.zwb i.o:after{content:"";display:block;height:100%;background:#fff;animation:zwp .6s ease-out}
+@keyframes zwp{from{width:0}to{width:100%}}
+.zwx{position:absolute;right:14px;top:calc(26px + env(safe-area-inset-top,0px));z-index:6;width:36px;height:36px;border-radius:50%;border:0;background:#00000055;color:#fff;font-size:16px;cursor:pointer}
+.zwsl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:84px 26px 44px;background:linear-gradient(160deg,var(--c1),var(--c2));color:var(--ink,#fff);overflow:auto}
+.zwi{width:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.zwt{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0;width:100%}
+.zwt>*{opacity:0;animation:zwu .65s cubic-bezier(.2,.8,.2,1) forwards}
+.zwt>*:nth-child(2){animation-delay:.12s}.zwt>*:nth-child(3){animation-delay:.24s}.zwt>*:nth-child(4){animation-delay:.36s}
+.zwc{position:relative;flex:none;opacity:0;animation:zwu .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes zwu{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.zwk{font:600 13px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.zwbig{font:700 clamp(64px,min(22vw,28vh),200px)/.92 "Space Grotesk",Inter,sans-serif;letter-spacing:-.04em}
+.zwbig small{font-size:.32em;letter-spacing:0;margin-left:6px;opacity:.85}
+.zwh{font:700 clamp(28px,min(8vw,8vh),64px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.zwp{margin:0;font:500 clamp(15px,2.3vh,20px)/1.45 Inter,sans-serif;opacity:.92}
+.zwcv{width:min(56vw,34vh,280px);transform:rotate(-3deg);border:3px solid #fff!important;box-shadow:0 26px 60px -10px #000b}
+.zwcr{position:absolute;top:calc(clamp(40px,8vh,64px)*-.75);left:50%;font-size:clamp(40px,8vh,64px);transform:translateX(-50%) rotate(-14deg);filter:drop-shadow(0 4px 10px #0008);animation:zwcr .8s .5s both cubic-bezier(.2,1.6,.4,1)}
+@keyframes zwcr{from{opacity:0;transform:translateX(-50%) translateY(-40px) rotate(-40deg) scale(.4)}to{opacity:1;transform:translateX(-50%) rotate(-14deg)}}
+.zwbars{width:100%;display:grid;gap:10px}
+.zwbar{display:grid;grid-template-columns:minmax(70px,30%) 1fr auto;gap:10px;align-items:center;font:600 15px Inter,sans-serif}
+.zwbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zwbar i{display:block;height:14px;border-radius:99px;background:color-mix(in srgb,currentColor 25%,transparent);overflow:hidden}
+.zwbar i b{display:block;height:100%;width:0;border-radius:99px;background:currentColor;animation:zwg 1s .45s forwards cubic-bezier(.2,.8,.2,1)}
+@keyframes zwg{to{width:var(--w)}}
+.zwbar em{font-style:normal;opacity:.9}
+.zwsg{display:flex;justify-content:space-between;gap:12px;font:600 16px Inter,sans-serif;padding:7px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.zwsg em{font-style:normal;opacity:.85;white-space:nowrap}
+.zwtop{width:100%;display:grid;gap:10px}
+.zwli{display:flex;align-items:center;gap:12px;font:600 17px Inter,sans-serif}
+.zwli em{font:700 26px "Space Grotesk",sans-serif;opacity:.75;width:26px;font-style:normal}
+.zwli .cov{width:38px;flex:none;border-radius:7px}
+.zwli span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zwli b{white-space:nowrap}
+.zwend{background:#fff!important;color:#111!important;border:0!important;padding:14px 26px!important;font-weight:700;border-radius:99px;font-size:16px}
+@media (orientation:landscape) and (min-width:700px){
+  .zwi{max-width:1060px;flex-direction:row;align-items:center;gap:6vw}
+  .zwi .zwc{order:2}.zwt{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.zwt>*,.zwc,.zwcr,.zwbar i b{animation:none;opacity:1;transform:none}.zwbar i b{width:var(--w)}.zwcr{transform:translateX(-50%) rotate(-14deg)}}
+/* sección Wrapped */
+.wh0{border-radius:26px;padding:clamp(28px,6vw,64px);background:linear-gradient(135deg,#1db954,#7a2cf0 60%,#ff3d9a);color:#fff;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.wh0 small{font:600 13px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+.wh0 b{font:700 clamp(70px,16vw,160px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.wh0 h2{margin:0;font:700 clamp(24px,4vw,40px)/1.1 "Space Grotesk",sans-serif}
+.wh0 p{margin:0;opacity:.92;max-width:46ch}
+.wh0 .btn{background:#fff;color:#111;border:0;border-radius:99px;padding:13px 24px;font-weight:700;font-size:15px;margin-top:8px}
+.wsh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.wsh small{display:block;color:var(--mu);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.wsh h2{margin:0;font:700 44px/1 "Space Grotesk",sans-serif}
+.wbento{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.wtl{border-radius:22px;padding:20px;background:linear-gradient(160deg,var(--c1),var(--c2));color:var(--ink,#fff);display:flex;flex-direction:column;gap:8px;min-width:0}
+.wtl.w2{grid-column:span 2}
+@media (max-width:620px){.wtl.w2{grid-column:auto}}
+.wtl .wnum{font:700 clamp(42px,6vw,64px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.wtl .wnm{font:700 clamp(22px,3vw,30px)/1.1 "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.wtl p{margin:0;opacity:.92;font-size:14px}
+.wtl .wrow{display:flex;gap:14px;align-items:center}
+.wtl .wcw{position:relative;width:74px;flex:none;margin-top:12px}.wtl .wcw .cov{width:100%;border:2px solid #fff}
+.wtl .wcr{position:absolute;top:-20px;left:50%;transform:translateX(-50%) rotate(-14deg);font-size:28px;filter:drop-shadow(0 3px 6px #0008)}
+.wtl .zwli{font-size:15px}.wtl .zwli em{font-size:22px}
 </style>
 </head>
 <body>
@@ -432,6 +510,7 @@ dialog .bad,.drop.bad{border-color:var(--rd)!important;box-shadow:0 0 0 3px colo
   <button class="nv" data-v="ca">Calendario de lanzamientos <b id="nr">0</b></button>
   <button class="nv" data-v="tl">Tier list</button>
   <button class="nv zg hide" id="nvz" data-v="zu">🏆 Zula Awards <span id="zyl"></span></button>
+  <button class="nv zg hide" id="nvw" data-v="zw">🎧 Zula Wrapped <span id="wyl"></span></button>
   <button class="nv" data-v="ru">Ruleta de pendientes</button>
   <button class="nv" data-v="tm">Temas</button>
   <div class="sp"></div>
@@ -466,6 +545,7 @@ dialog .bad,.drop.bad{border-color:var(--rd)!important;box-shadow:0 0 0 3px colo
     </div>
   </div>
   <div class="stats" id="ast"></div>
+  <div class="hrs" id="ahr"></div>
   <p class="zsb" id="acn"></p>
   <div class="grid" id="agr"></div>
 </section>
@@ -499,6 +579,7 @@ dialog .bad,.drop.bad{border-color:var(--rd)!important;box-shadow:0 0 0 3px colo
   </div>
 </section>
 <section id="zu" class="hide"><div id="zsp"></div><div id="zst"></div></section>
+<section id="zw" class="hide"><div id="zws"></div></section>
 <section id="tm" class="hide">
   <div class="top"><h2>Temas</h2></div>
   <p style="color:var(--mu);margin:0 0 16px">Elige el aspecto de tu backlog: los clásicos o el menú de tu consola favorita. Toca una tarjeta para probarlo al instante.</p>
@@ -529,7 +610,8 @@ dialog .bad,.drop.bad{border-color:var(--rd)!important;box-shadow:0 0 0 3px colo
   <label>Plataforma <i class="rq">*</i></label><input id="f-p" placeholder="PC, PS5, Switch 2…" maxlength="40">
   <label>Género <i class="rq">*</i></label><input id="f-g" list="gl" placeholder="RPG, Shooter, Plataformas…" maxlength="30" autocomplete="off"><datalist id="gl"></datalist>
   <div id="fnota"><label>Nota (0–100) <i class="rq" id="nq">*</i></label><input type="number" id="f-nt" min="0" max="100" placeholder="0–100"></div>
-  <label>Notas <i class="rq">*</i></label><textarea id="f-n" rows="2"></textarea>
+  <div id="fhrs"><label>Tiempo de juego en horas <span style="color:var(--mu);font-weight:400">(opcional)</span></label><input type="number" id="f-h" min="0" max="99999" step="0.5" placeholder="Ej: 208"></div>
+  <label>Notas</label><textarea id="f-n" rows="2"></textarea>
   <div class="acts">
     <button class="btn d hide" id="del" type="button">Eliminar</button>
     <button class="btn hide" id="toBl" type="button">Pasar al backlog</button>
@@ -551,7 +633,8 @@ dialog .bad,.drop.bad{border-color:var(--rd)!important;box-shadow:0 0 0 3px colo
   <div class="acts"><button class="btn sm" id="t-up" type="button">Subir</button><button class="btn sm" id="t-dn" type="button">Bajar</button><button class="btn d" id="t-del" type="button">Eliminar</button><button class="btn" id="t-cn" type="button">Cancelar</button><button class="btn p" id="t-sv" type="button">Guardar</button></div>
 </dialog>
 <dialog id="mvd"><h3 id="mvt"></h3><div class="mvb" id="mvb"></div><div class="acts"><button class="btn" id="mv-cn">Cerrar</button></div></dialog>
-<div id="dbg" class="hide"><b>🛠 DEBUG</b><span style="font-size:12px;opacity:.8">datos de prueba · no se guarda nada</span><button class="btn sm" id="d-lk">Probar bloqueo</button><button class="btn sm" id="d-sk">Completar tier list</button><button class="btn sm" id="d-zu">Ir a Zula Awards</button><button class="btn sm" id="d-rs">Reiniciar demo</button><button class="btn sm" id="d-ex">Salir</button></div>
+<div id="dbg" class="hide"><b>🛠 DEBUG</b><span style="font-size:12px;opacity:.8">datos de prueba · no se guarda nada</span><button class="btn sm" id="d-lk">Probar bloqueo</button><button class="btn sm" id="d-sk">Completar tier list</button><button class="btn sm" id="d-zu">Ir a Zula Awards</button><button class="btn sm" id="d-zw">Zula Wrapped (nuevo)</button><button class="btn sm" id="d-zr">Zula Wrapped (ya visto)</button><button class="btn sm" id="d-rs">Reiniciar demo</button><button class="btn sm" id="d-ex">Salir</button></div>
+<div id="zwo"><div class="zwb" id="zwb"></div><button class="zwx" id="zwx" aria-label="Cerrar">✕</button><div class="zwsl" id="zwsl"></div></div>
 <button id="zmenu" class="hide">☰ Menú</button>
 <div id="toast"></div>
 
@@ -585,14 +668,16 @@ const gk=v=>gnorm(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const ACR=['rpg','jrpg','arpg','mmorpg','mmo','fps','tps','rts','moba','vr','tcg','ccg','4x'];
 const gname=v=>{const k=gnorm(v);return ACR.includes(gk(k))?k.toUpperCase():k.replace(/(^|[\s\-\/])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())};
 const maxY=()=>{const n=new Date();return n.getFullYear()+(n.getMonth()===11?1:0)};
+const HR=g=>g.st!=='pend'&&g.h!==''&&g.h!=null&&!isNaN(+g.h)?+g.h:0,fh=h=>(Math.round(h*10)/10).toLocaleString('es-ES')+'h';
 const fdate=d=>`${+d.slice(8)} ${MES[+d.slice(5,7)-1].toLowerCase()}`;
 
 /* Navegación */
 function go(v){
   if(v==='zu'&&!TDONE()){toast('Completa la tier list para desbloquear los Zula Awards.');v='bl'}
+  if(v==='zw'&&!TDONE()){toast('Completa la tier list para desbloquear el Zula Wrapped.');v='bl'}
   document.querySelectorAll('.nv[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
-  $('#bl').classList.toggle('hide',v!=='bl');$('#al').classList.toggle('hide',v!=='al');if(v==='al')renderAl();$('#ca').classList.toggle('hide',v!=='ca');$('#tl').classList.toggle('hide',v!=='tl');if(v==='tl')renderTl();$('#ru').classList.toggle('hide',v!=='ru');if(v==='ru')renderRu();$('#tm').classList.toggle('hide',v!=='tm');if(v==='tm')renderTh();$('#zu').classList.toggle('hide',v!=='zu');if(v==='zu'){zs='intro';zmo=false;renderZ()}if(v==='zu')document.documentElement.dataset.zu=1;else{delete document.documentElement.dataset.zu;delete document.documentElement.dataset.zf;$('#zmenu').classList.add('hide')}if(v==='ca')todayShow();document.title='Jueguiños 🧌 - '+({bl:'Inicio',al:'Todos los juegos',ca:'Calendario',tl:'Tierlist',ru:'Ruleta',tm:'Temas',zu:'Zula Awards'}[v]);
-  try{location.hash=v==='al'?'todos':v==='zu'?'zula':v==='ca'?'calendario':v==='tl'?'tierlist':v==='ru'?'ruleta':v==='tm'?'temas':'backlog'}catch(e){}
+  $('#bl').classList.toggle('hide',v!=='bl');$('#al').classList.toggle('hide',v!=='al');if(v==='al')renderAl();$('#ca').classList.toggle('hide',v!=='ca');$('#tl').classList.toggle('hide',v!=='tl');if(v==='tl')renderTl();$('#ru').classList.toggle('hide',v!=='ru');if(v==='ru')renderRu();$('#tm').classList.toggle('hide',v!=='tm');if(v==='tm')renderTh();$('#zw').classList.toggle('hide',v!=='zw');if(v==='zw')renderW();$('#zu').classList.toggle('hide',v!=='zu');if(v==='zu'){zs='intro';zmo=false;renderZ()}if(v==='zu')document.documentElement.dataset.zu=1;else{delete document.documentElement.dataset.zu;delete document.documentElement.dataset.zf;$('#zmenu').classList.add('hide')}if(v==='ca')todayShow();document.title='Jueguiños 🧌 - '+({bl:'Inicio',al:'Todos los juegos',zw:'Zula Wrapped',ca:'Calendario',tl:'Tierlist',ru:'Ruleta',tm:'Temas',zu:'Zula Awards'}[v]);
+  try{location.hash=v==='al'?'todos':v==='zw'?'wrapped':v==='zu'?'zula':v==='ca'?'calendario':v==='tl'?'tierlist':v==='ru'?'ruleta':v==='tm'?'temas':'backlog'}catch(e){}
 }
 document.querySelectorAll('.nv[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
@@ -603,7 +688,7 @@ function renderBl(){
   const G=S.games.filter(g=>(g.y||2027)===Y||(g.st==='pend'&&(g.y||2027)<Y)),n=k=>G.filter(g=>g.st===k).length,tot=G.length,done=n('done');
   const act=tot,dr=n('drop'),pct=act?Math.round(done/act*100):0,rt=G.filter(g=>g.nt!==''&&g.nt!=null),avg=rt.length?Math.round(rt.reduce((a,g)=>a+g.nt,0)/rt.length):'–';
   $('#nb').textContent=tot;$('#na').textContent=S.games.filter(g=>g.st==='done').length;if(!$('#al').classList.contains('hide'))renderAl();$('#nr').textContent=S.rel.filter(r=>r.d.startsWith(Y+'-')).length;
-  renderNt();$('#nvz').classList.toggle('hide',!TDONE());$('#zyl').textContent=Y;$('#addG').classList.toggle('hide',LOCK());$('#addR').classList.toggle('hide',LOCK());$('#yv').textContent=Y;$('#ys').textContent=Y;$('#bt').textContent='Inicio '+Y;$('#yp').disabled=Y<=2024;$('#yn').disabled=Y>=(DBG?2040:maxY());
+  renderNt();$('#nvz').classList.toggle('hide',!TDONE());$('#zyl').textContent=Y;$('#nvw').classList.toggle('hide',!TDONE());$('#wyl').textContent=Y;$('#addG').classList.toggle('hide',LOCK());$('#addR').classList.toggle('hide',LOCK());$('#yv').textContent=Y;$('#ys').textContent=Y;$('#bt').textContent='Inicio '+Y;$('#yp').disabled=Y<=2024;$('#yn').disabled=Y>=(DBG?2040:maxY());
   $('#lg').innerHTML=S.logo?`<img src="${S.logo}" alt="">`:'J';
   $('#sts').innerHTML=`<div class="sc"><span>Total</span><b>${tot}</b></div><div class="sc"><span>Jugando</span><b>${n('play')}</b></div><div class="sc"><span>Completados</span><b>${done}</b></div><div class="sc"><span>Nota media</span><b>${avg}</b></div><div class="sc"><span>Progreso ${Y}</span><b>${pct}%</b><div class="pb"><div class="sg-d" style="width:${act?done/act*100:0}%"></div><div class="sg-x" style="width:${act?dr/act*100:0}%"></div></div><small style="display:block;margin-top:6px;color:var(--mu);font-size:11px">${done} completados · ${dr} dropeados de ${act}</small></div>`;
   $('#flt').innerHTML=[['all','Todos ('+tot+')'],...Object.entries(ST).map(([k,v])=>[k,(k==='drop'?'Dropeados':v)+' ('+n(k)+')'])].map(([k,v])=>`<button class="chip ${filt===k?'on':''}" data-k="${k}">${v}</button>`).join('');
@@ -614,7 +699,7 @@ function renderBl(){
   
   if(so==='st')l.sort((a,b)=>Object.keys(ST).indexOf(a.st)-Object.keys(ST).indexOf(b.st));
   if(so==='nt')l.sort((a,b)=>(b.nt===''||b.nt==null?-1:b.nt)-(a.nt===''||a.nt==null?-1:a.nt));
-  $('#gr').innerHTML=l.length?GRP(l,g=>`<div class="g st-${g.st}" data-id="${g.id}"><div class="cov">${cv(g.c,g.t)}<span class="tag">${ST[g.st]}</span>${g.pf?`<span class="pfb">${esc(g.pf)}</span>`:''}${rate(g.nt)}</div><div class="gt"><b>${esc(g.t)}</b><span>${[(g.y||2027)<Y?'⏳ De '+(g.y||2027):'',g.ge?'🏷 '+esc(gname(g.ge)):'',g.lz?'🚀 Lanzamiento':'',g.fr?'👥 Con amigos':''].filter(Boolean).join(' · ')||'&nbsp;'}</span></div></div>`).join('')
+  $('#gr').innerHTML=l.length?GRP(l,g=>`<div class="g st-${g.st}" data-id="${g.id}"><div class="cov">${cv(g.c,g.t)}<span class="tag">${ST[g.st]}</span>${g.pf?`<span class="pfb">${esc(g.pf)}</span>`:''}${rate(g.nt)}</div><div class="gt"><b>${esc(g.t)}</b><span>${[(g.y||2027)<Y?'⏳ De '+(g.y||2027):'',g.ge?'🏷 '+esc(gname(g.ge)):'',HR(g)?'⏱ '+fh(HR(g)):'',g.lz?'🚀 Lanzamiento':'',g.fr?'👥 Con amigos':''].filter(Boolean).join(' · ')||'&nbsp;'}</span></div></div>`).join('')
    :`<div class="empty">${tot?'Ningún juego coincide con tu búsqueda.':'Tu backlog está vacío.<br>Pulsa «Añadir juego» y pega una carátula para empezar.'}</div>`;
   $('#gr').querySelectorAll('.g').forEach(e=>e.onclick=()=>openForm('g',S.games.find(g=>g.id===e.dataset.id)));
 }
@@ -627,6 +712,9 @@ function renderAl(){
     pct=tot?Math.round(done/tot*100):0,rt=G.filter(g=>g.nt!==''&&g.nt!=null),
     avg=rt.length?Math.round(rt.reduce((a,g)=>a+g.nt,0)/rt.length):'–',D=G.filter(g=>g.st==='done');
   $('#ast').innerHTML=`<div class="sc"><span>Total</span><b>${tot}</b></div><div class="sc"><span>Jugando</span><b>${n('play')}</b></div><div class="sc"><span>Completados</span><b>${done}</b></div><div class="sc"><span>Nota media</span><b>${avg}</b></div><div class="sc"><span>Progreso global</span><b>${pct}%</b><div class="pb"><div class="sg-d" style="width:${tot?done/tot*100:0}%"></div><div class="sg-x" style="width:${tot?dr/tot*100:0}%"></div></div><small style="display:block;margin-top:6px;color:var(--mu);font-size:11px">${done} completados · ${dr} dropeados de ${tot}</small></div>`;
+  {const hg=G.filter(g=>HR(g)>0),th=hg.reduce((a,g)=>a+HR(g),0),tp=hg.slice().sort((a,b)=>HR(b)-HR(a))[0];
+   $('#ahr').innerHTML=th>0?`<div class="hl"><span>⏱ Horas totales de juego</span><b>${fh(th)}</b><small>≈ ${(th/24).toLocaleString('es-ES',{maximumFractionDigits:1})} días · ${hg.length} ${hg.length===1?'juego':'juegos'} con horas · todos los años</small></div><div class="hc"><div class="hcw"><div class="cov">${cv(tp.c,tp.t)}</div><span class="hcr">👑</span></div><div class="hct"><small>Juego más jugado de todos los años</small><b>${esc(tp.t)}</b><span>${fh(HR(tp))} · ${tp.y||2027}</span></div></div>`
+   :`<div class="hl"><span>⏱ Horas totales de juego</span><b>0h</b><small>Añade el tiempo de juego a tus juegos (Jugando, Completado o Dropeado) y aparecerá aquí.</small></div>`}
   const yrs=[...new Set(D.map(g=>g.y||2027))].sort((a,b)=>b-a),gm={};
   D.forEach(g=>{if(g.ge&&!gm[gk(g.ge)])gm[gk(g.ge)]=gname(g.ge)});
   const gen=Object.entries(gm).sort((a,b)=>a[1].localeCompare(b[1],'es')),noG=D.some(g=>!g.ge);
@@ -643,7 +731,7 @@ function renderAl(){
   let l=D.filter(g=>(g.t+' '+(g.ge||'')).toLowerCase().includes(q)).slice().reverse();
   if(AF.m==='y'&&AF.v)l=l.filter(g=>(g.y||2027)==AF.v);
   if(AF.m==='g'&&AF.v)l=l.filter(g=>AF.v==='_none'?!g.ge:gk(g.ge)===AF.v);
-  const card=g=>`<div class="g st-done" data-id="${g.id}"><div class="cov">${cv(g.c,g.t)}<span class="tag">${ST[g.st]}</span>${g.pf?`<span class="pfb">${esc(g.pf)}</span>`:''}${rate(g.nt)}</div><div class="gt"><b>${esc(g.t)}</b><span>${['📅 '+(g.y||2027),g.ge?'🏷 '+esc(gname(g.ge)):'',g.lz?'🚀 Lanzamiento':'',g.fr?'👥 Con amigos':''].filter(Boolean).join(' · ')}</span></div></div>`;
+  const card=g=>`<div class="g st-done" data-id="${g.id}"><div class="cov">${cv(g.c,g.t)}<span class="tag">${ST[g.st]}</span>${g.pf?`<span class="pfb">${esc(g.pf)}</span>`:''}${rate(g.nt)}</div><div class="gt"><b>${esc(g.t)}</b><span>${['📅 '+(g.y||2027),g.ge?'🏷 '+esc(gname(g.ge)):'',HR(g)?'⏱ '+fh(HR(g)):'',g.lz?'🚀 Lanzamiento':'',g.fr?'👥 Con amigos':''].filter(Boolean).join(' · ')}</span></div></div>`;
   // grupos: sin filtro => lista plana sin títulos
   const grp=(key,lab,ord)=>{const m=new Map();l.forEach(g=>{const k=key(g);if(!m.has(k))m.set(k,[]);m.get(k).push(g)});return [...m.entries()].sort(ord).map(([k,a])=>`<div class="gh">${lab(k)} - ${a.length}</div>`+a.map(card).join('')).join('')};
   let h;
@@ -706,7 +794,7 @@ const dlg=$('#dlg');
 function setCover(c){cover=c;if(c)$('#drop').classList.remove('bad');$('#pre').innerHTML=cv(c,$('#f-t').value)}
 function clearBad(){dlg.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'))}
 dlg.addEventListener('input',e=>e.target.classList.remove('bad'));
-function updNota(){const s=$('#f-s').value,g=!!cur&&cur.kind==='g';$('#fnota').classList.toggle('hide',!g||s==='pend');$('#nq').classList.toggle('hide',!(s==='done'||s==='drop'))}
+function updNota(){const s=$('#f-s').value,g=!!cur&&cur.kind==='g';$('#fnota').classList.toggle('hide',!g||s==='pend');$('#fhrs').classList.toggle('hide',!g||s==='pend');$('#nq').classList.toggle('hide',!(s==='done'||s==='drop'))}
 $('#f-s').onchange=updNota;
 function addFromRel(r){openForm('g',null,null,{t:r.t,c:r.c,pf:r.p,ge:r.ge,n:r.n,lz:true});toast('Completa todos los datos para añadirlo al backlog.')}
 $('#f-t').oninput=()=>{if(!cover)setCover('')};
@@ -720,7 +808,7 @@ function openForm(kind,it,date,pre){
   $('#fg').classList.toggle('hide',kind!=='g');$('#fr').classList.toggle('hide',kind!=='r');$('#fnota').classList.toggle('hide',kind!=='g');
   $('#del').classList.toggle('hide',!it);$('#toBl').classList.toggle('hide',!(it&&kind==='r'));
   $('#f-t').value=P?P.t:'';$('#f-n').value=P?P.n||'':'';
-  $('#f-s').value=it&&it.st||'pend';$('#f-nt').value=it&&it.nt!=null?it.nt:'';
+  $('#f-s').value=it&&it.st||'pend';$('#f-nt').value=it&&it.nt!=null?it.nt:'';$('#f-h').value=it&&it.h!=null&&it.h!==''?it.h:'';
   $('#f-d').value=it&&it.d||date||`${Y}-${pad(month+1)}-01`;$('#f-d').min=Y+'-01-01';$('#f-d').max=Y+'-12-31';
   $('#f-p').value=P?(kind==='g'?P.pf:P.p)||'':'';
   $('#f-g').value=P&&P.ge?gname(P.ge):'';
@@ -767,11 +855,10 @@ $('#sv').onclick=()=>{
     need(gnorm($('#f-g').value),$('#f-g'),'género');
     const st=$('#f-s').value,nv=$('#f-nt').value;
     if(st==='done'||st==='drop')need(nv!==''&&!isNaN(+nv),$('#f-nt'),'nota');
-    need($('#f-n').value.trim(),$('#f-n'),'notas');
     if(miss.length)return toast('Faltan datos obligatorios: '+miss.join(', ')+'.');
   }
   if(kind==='g'){
-    const o={id:it?it.id:uid(),y:it?(it.y||2027):Y,t,c:cover,st:$('#f-s').value,nt:$('#f-s').value==='pend'?'':(v=>v===''?'':Math.max(0,Math.min(100,Math.round(+v))))($('#f-nt').value),pf:$('#f-p').value.trim(),n:$('#f-n').value.trim(),lz:fl.lz,fr:fl.fr,ge:gnorm($('#f-g').value)};
+    const o={id:it?it.id:uid(),y:it?(it.y||2027):Y,t,c:cover,st:$('#f-s').value,nt:$('#f-s').value==='pend'?'':(v=>v===''?'':Math.max(0,Math.min(100,Math.round(+v))))($('#f-nt').value),h:($('#f-s').value==='pend'||$('#f-h').value==='')?'':Math.max(0,Math.min(99999,Math.round(+$('#f-h').value*10)/10)),pf:$('#f-p').value.trim(),n:$('#f-n').value.trim(),lz:fl.lz,fr:fl.fr,ge:gnorm($('#f-g').value)};
     if(it&&(it.y||2027)<Y)o.y=o.st==='pend'?it.y:Y;
     if(o.st==='pend')o.ps=it&&it.st==='pend'&&pendSince(it)?pendSince(it):Date.now();
     it?Object.assign(it,o):S.games.push(o);
@@ -783,6 +870,7 @@ $('#sv').onclick=()=>{
     month=+d.slice(5,7)-1;
   }
   save();dlg.close();renderBl();renderCal();
+  if(!$('#ru').classList.contains('hide')){$('#res').innerHTML='';renderRu()}
 };
 $('#del').onclick=()=>{
   const b=$('#del'),{kind,it}=cur;
@@ -803,7 +891,7 @@ $('#bkl').onclick=()=>{
   catch(e){toast('El texto no es una copia válida.')}
 };
 
-function setY(d){Y=Math.max(2024,Math.min(DBG?2040:maxY(),Y+d));S.yr=Y;save();filt='all';month=0;renderBl();renderCal();if(!$('#zu').classList.contains('hide'))TDONE()?(zs='intro',renderZ()):go('bl');if(!$('#tl').classList.contains('hide'))renderTl()}
+function setY(d){Y=Math.max(2024,Math.min(DBG?2040:maxY(),Y+d));S.yr=Y;save();filt='all';month=0;renderBl();renderCal();if(!$('#zu').classList.contains('hide'))TDONE()?(zs='intro',renderZ()):go('bl');if(!$('#zw').classList.contains('hide'))TDONE()?renderW():go('bl');if(!$('#tl').classList.contains('hide'))renderTl()}
 $('#yp').onclick=()=>setY(-1);$('#yn').onclick=()=>setY(1);
 
 /* Foto del logo */
@@ -834,8 +922,8 @@ function renderTl(){
   if(tlLock())return;
   const ro=TDONE(),all=Object.fromEntries(S.games.map(g=>[g.id,g])),by=Object.fromEntries(S.games.filter(g=>(g.y||2027)===Y).map(g=>[g.id,g])),placed=new Set();
   ['#tRs','#tAdd','#tDone','#poolpn'].forEach(q=>$(q).classList.toggle('hide',ro));
-  $('#tlbn').innerHTML=ro?`<div class="pn zban"><span>🏆 Tier list de ${Y} completada y bloqueada. ${LOCK()?'Zula Awards sellados: año concluido.':''}</span>${LOCK()?'':'<button class="btn p" id="gZ">Ir a los Zula Awards</button>'}</div>`:'';
-  const gz=$('#gZ');if(gz)gz.onclick=()=>go('zu');
+  $('#tlbn').innerHTML=ro?`<div class="pn zban"><span>🏆 Tier list de ${Y} completada y bloqueada. ${LOCK()?'Zula Awards sellados: año concluido.':''}</span>${LOCK()?'':'<button class="btn p" id="gZ">Ir a los Zula Awards</button>'}<button class="btn" id="gW">🎧 Zula Wrapped</button></div>`:'';
+  const gz=$('#gZ');if(gz)gz.onclick=()=>go('zu');const gw=$('#gW');if(gw)gw.onclick=()=>go('zw');
   $('#tiers').innerHTML=S.tiers.map(t=>{
     t.items=t.items.filter(id=>all[id]&&!placed.has(id));t.items.forEach(id=>placed.add(id));
     return `<div class="tr" style="--tc:${t.c};--ti:${ink(t.c)}"><div class="tl" data-e="${t.id}" ${ro?'style="cursor:default"':''}>${esc(t.n)}</div><div class="tz" data-t="${t.id}">${t.items.filter(id=>by[id]).map(id=>tItem(by[id],ro)).join('')}</div>${ro?'':`<button class="tg" data-e="${t.id}">Editar</button>`}</div>`}).join('');
@@ -865,7 +953,7 @@ $('#tDone').onclick=()=>{
   if(!b.dataset.s){b.dataset.s=1;b.textContent='¿Seguro? Se bloqueará';setTimeout(()=>{delete b.dataset.s;b.textContent='✔ Completar'},3000);return}
   delete b.dataset.s;b.textContent='✔ Completar';
   S.yd=S.yd||{};S.yd[Y]=true;save();confetti();renderBl();renderTl();
-  toast('Tier list de '+Y+' completada 🏆 ¡Zula Awards desbloqueados!');
+  toast('Tier list de '+Y+' completada 🏆 ¡Zula Awards y Zula Wrapped desbloqueados!');
 };
 function placeG(id,tid,bf){
   if(!id||id===bf)return;
@@ -1011,9 +1099,8 @@ function showWin(g){confetti();
   $('#again').onclick=()=>spin(ideas().indexOf(g));
   $('#res').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
     if(LOCK())return toast('El año '+Y+' está concluido: solo lectura 🔒');
-    if((g.y||2027)<Y)g.y=Y;
-    g.st=b.dataset.s;save();renderBl();$('#res').innerHTML='';renderRu();
-    toast('«'+g.t+'» ahora está en '+(g.st==='play'?'Jugando':'Pendiente')+'.');
+    openForm('g',g);$('#f-s').value='play';updNota();
+    toast('Completa los datos de «'+g.t+'» para empezar a jugarlo.');
   });
 }
 function spin(ex){
@@ -1090,21 +1177,167 @@ function renderZ(){
   }
 }
 
+/* ===== Zula Wrapped ===== */
+const WSTOP=new Set(['the','a','an','el','la','los','las','un','una','of','de']),
+  WGEN=new Set(['super','little','new','last','dark','dead','lost','mega','big','hyper','final','star','grand','legend','call','metal','king']),
+  WAU={rpg:'Aventurero/a de mil misiones secundarias',roguelike:'Alma masoquista del «una más y ya»',carreras:'Pie de plomo sin frenos',terror:'Valiente… con la luz encendida',cooperativo:'Alma social del sofá',plataformas:'Saltimbanqui profesional',puzle:'Cerebrito de manual',shooter:'Gatillo fácil',simulacion:'Zen de granja y rutina',aventura:'Explorador/a incansable',accion:'Manos rápidas de campeonato',metroidvania:'Cartógrafo/a de laberintos'};
+const wtok=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+function wsagas(L){
+  const m=new Map();
+  L.forEach(g=>{
+    const t=wtok(g.t);while(t.length&&WSTOP.has(t[0]))t.shift();
+    if(!t.length||t[0].length<2||/^(\d+|i{1,3}|iv|v|vi{0,3}|ix|x)$/.test(t[0]))return;
+    const k=WGEN.has(t[0])&&t[1]?t[0]+' '+t[1]:t[0];
+    if(!m.has(k))m.set(k,[]);m.get(k).push({g,t});
+  });
+  return [...m.values()].filter(a=>a.length>=2).map(a=>{
+    let n=a[0].t.length;
+    a.forEach(x=>{let i=0;while(i<n&&i<x.t.length&&x.t[i]===a[0].t[i])i++;n=i});
+    n=Math.max(n,1);
+    let c=0,o=[],lead=true;
+    for(const w of String(a[0].g.t).split(/\s+/)){
+      const tk=wtok(w);
+      if(lead&&tk.length===1&&WSTOP.has(tk[0])){o.push(w);continue}
+      lead=false;o.push(w);c+=tk.length;if(c>=n)break;
+    }
+    return {name:o.join(' ').replace(/[:\-–—,.]+$/,''),games:a.map(x=>x.g)};
+  });
+}
+const wseen=()=>!!(S.wv&&S.wv[Y]&&S.wv[Y].seen);
+function wstats(){
+  const G=S.games.filter(g=>(g.y||2027)===Y),P=G.filter(g=>g.st!=='pend'),tot=P.reduce((a,g)=>a+HR(g),0),
+    byH=P.filter(g=>HR(g)>0).sort((a,b)=>HR(b)-HR(a)),
+    grp=(kf,nf)=>{const m=new Map();P.forEach(g=>{const k=kf(g);if(!k)return;const o=m.get(k)||{k,name:nf(g),h:0,n:0};o.h+=HR(g);o.n++;m.set(k,o)});
+      return [...m.values()].sort((a,b)=>tot>0?b.h-a.h||b.n-a.n:b.n-a.n||b.h-a.h)},
+    gen=grp(g=>g.ge?gk(g.ge):'',g=>gname(g.ge)),
+    plat=grp(g=>(g.pf||'').trim().toLowerCase(),g=>g.pf.trim()),
+    sg=wsagas(P).map(x=>({...x,h:x.games.reduce((a,g)=>a+HR(g),0)})).sort((a,b)=>tot>0?b.h-a.h||b.games.length-a.games.length:b.games.length-a.games.length),
+    rt=P.filter(g=>g.nt!==''&&g.nt!=null),
+    avg=rt.length?Math.round(rt.reduce((a,g)=>a+g.nt,0)/rt.length):null,
+    best=rt.slice().sort((a,b)=>b.nt-a.nt||HR(b)-HR(a))[0]||null,
+    top5=(tot>0?byH:rt.slice().sort((a,b)=>b.nt-a.nt)).slice(0,5);
+  return {G,P,tot,top:byH[0]||null,gen,plat,saga:sg[0]||null,avg,best,top5,
+    done:G.filter(g=>g.st==='done').length,drop:G.filter(g=>g.st==='drop').length,play:G.filter(g=>g.st==='play').length};
+}
+const waura=W=>{const g=W.gen[0];return g?(WAU[g.k]||'Devoto/a del género '+g.name):null};
+const wn=(n,one,many)=>n+' '+(n===1?one:many);
+function wslides(){
+  const W=wstats(),L=[],C=(a,b,ink)=>`--c1:${a};--c2:${b}`+(ink?`;--ink:${ink}`:''),
+    pc=(g,cr)=>`<div class="zwc"><div class="cov zwcv">${cv(g.c,g.t)}</div>${cr?'<span class="zwcr">👑</span>':''}</div>`,
+    T=(k,b)=>`<div class="zwt"><div class="zwk">${k}</div>${b}</div>`,hasH=W.tot>0;
+  L.push({s:C('#1db954','#06281b'),h:T('Zula Wrapped',`<div class="zwbig">${Y}</div><div class="zwh">Tu año en juegos, sin filtros.</div><p class="zwp">Toca, desliza o usa las flechas para avanzar.</p>`)});
+  if(!W.P.length)L.push({s:C('#ff3d9a','#2a0a3d'),h:T('Vaya…',`<div class="zwh">Este año todavía no has jugado a nada.</div><p class="zwp">Empieza o completa algún juego y vuelve a ver tu Wrapped.</p>`)});
+  else{
+    L.push({s:C('#7a2cf0','#1a0b3d'),h:T('Este año jugaste a',`<div class="zwbig"><span class="zwcnt" data-v="${W.P.length}">0</span></div><div class="zwh">${W.P.length===1?'juego':'juegos'}</div><p class="zwp">${wn(W.done,'completado','completados')} · ${wn(W.drop,'dropeado','dropeados')} · ${W.play} en marcha</p>`)});
+    if(hasH)L.push({s:C('#ff7a1a','#7a1030'),h:T('Tiempo total',`<div class="zwbig"><span class="zwcnt" data-v="${W.tot}" data-d="${Number.isInteger(W.tot)?0:1}">0</span><small>h</small></div><div class="zwh">jugando en ${Y}</div><p class="zwp">Son ${(W.tot/24).toLocaleString('es-ES',{maximumFractionDigits:1})} días enteros sin parar… o unas ${Math.round(W.tot/2).toLocaleString('es-ES')} películas de 2 horas.</p>`)});
+    else L.push({s:C('#3a3f4b','#14161d'),h:T('Tiempo total',`<div class="zwh">Aún no has apuntado horas.</div><p class="zwp">Edita tus juegos y añade el tiempo de juego para ver un Wrapped completo.</p>`)});
+    if(W.gen[0]){const g0=W.gen[0],tg=W.gen.slice(0,5),mx=Math.max(...tg.map(x=>hasH?x.h:x.n),1);
+      L.push({s:C('#ffd23f','#ff7a1a','#1a1200'),h:T('Tu género más jugado',`<div class="zwh">${esc(g0.name)}</div><p class="zwp">${hasH?'Le dedicaste '+fh(g0.h)+' en '+wn(g0.n,'juego','juegos'):wn(g0.n,'juego','juegos')+' este año'}.</p><div class="zwbars">${tg.map(x=>{const v=hasH?x.h:x.n;return `<div class="zwbar"><span>${esc(x.name)}</span><i><b style="--w:${Math.max(4,v/mx*100).toFixed(1)}%"></b></i><em>${hasH?fh(x.h):x.n}</em></div>`}).join('')}</div>`)})}
+    if(W.top)L.push({s:C('#1ed7c0','#0b3a4a','#031a1f'),h:pc(W.top,true)+T('Tu juego más jugado',`<div class="zwh">${esc(W.top.t)}</div><p class="zwp">${fh(HR(W.top))} · el ${Math.round(HR(W.top)/W.tot*100)}% de todo tu año.</p>`)});
+    if(W.saga){const sg=W.saga;
+      L.push({s:C('#e63e6d','#3a0a2a'),h:T('Tu saga del año',`<div class="zwh">${esc(sg.name)}</div><p class="zwp">${hasH&&sg.h>0?'Has pasado '+fh(sg.h)+' jugando a esta saga. ¡Es la saga que más has jugado!':'Has jugado a '+wn(sg.games.length,'juego','juegos')+' de esta saga: la que más has jugado.'}</p><div class="zwtop">${sg.games.slice().sort((a,b)=>HR(b)-HR(a)).slice(0,6).map(g=>`<div class="zwsg"><span>${esc(g.t)}</span><em>${HR(g)?fh(HR(g)):''}</em></div>`).join('')}</div>`)})}
+    if(W.top5.length>1)L.push({s:C('#5b8cff','#1a1f5c'),h:T(hasH?'Tus más jugados':'Tus mejor valorados',`<div class="zwtop">${W.top5.map((g,i)=>`<div class="zwli"><em>${i+1}</em><div class="cov">${cv(g.c,g.t)}</div><span>${esc(g.t)}</span><b>${hasH?fh(HR(g)):g.nt}</b></div>`).join('')}</div>`)});
+    if(W.avg!=null)L.push({s:C('#ff5fa2','#5a0a3a'),h:(W.best?pc(W.best,false):'')+T('Nota media',`<div class="zwbig"><span class="zwcnt" data-v="${W.avg}">0</span></div><p class="zwp">${W.best?'Lo mejor del año: '+esc(W.best.t)+' ('+W.best.nt+')':''}</p>`)});
+    if(W.plat[0])L.push({s:C('#2e2e3a','#0d0d14'),h:T('Tu plataforma del año',`<div class="zwh">${esc(W.plat[0].name)}</div><p class="zwp">${wn(W.plat[0].n,'juego','juegos')}${hasH?' · '+fh(W.plat[0].h):''}</p>`)});
+    const au=waura(W);
+    if(au)L.push({s:C('#c4ff3d','#1db954','#0d2b00'),h:T('Tu aura gamer',`<div class="zwh">${esc(au)}</div><p class="zwp">Según tu género más jugado: ${esc(W.gen[0].name)}.</p>`)});
+  }
+  L.push({s:C('#1db954','#7a2cf0'),h:T('Fin',`<div class="zwh">Eso fue tu ${Y}. ¡A por el siguiente!</div><button class="btn zwend" id="zwend">Ver mi resumen</button>`)});
+  return L;
+}
+let wi=0,wsl=[],wsw=0,wwh=0;
+function wopen(){wsl=wslides();wi=0;$('#zwo').classList.add('on');wshow()}
+function wclose(){$('#zwo').classList.remove('on');renderW()}
+function wshow(){
+  const sl=wsl[wi];
+  $('#zwb').innerHTML=wsl.map((_,j)=>`<i class="${j<wi?'d':j===wi?'o':''}"></i>`).join('');
+  $('#zwsl').style.cssText=sl.s;
+  $('#zwsl').innerHTML=`<div class="zwi">${sl.h}</div>`;
+  document.querySelectorAll('#zwsl .zwcnt').forEach(el=>{
+    const v=+el.dataset.v,dec=+el.dataset.d||0,t0=performance.now();
+    (function f(t){const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);
+      el.textContent=(v*e).toLocaleString('es-ES',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+      if(p<1&&el.isConnected)requestAnimationFrame(f)})(t0);
+  });
+  const en=$('#zwend');if(en)en.onclick=wclose;
+  if(wi===wsl.length-1){
+    if(!wseen()){S.wv=S.wv||{};S.wv[Y]={seen:true,at:Date.now()};save();renderBl()}
+    confetti();
+  }
+}
+function wgo(d){
+  const j=wi+d;
+  if(j>=wsl.length)return wclose();
+  if(j<0)return;
+  wi=j;wshow();
+}
+$('#zwx').onclick=wclose;
+$('#zwo').addEventListener('click',e=>{
+  if(Date.now()-wsw<450||e.target.closest('button,a'))return;
+  const r=$('#zwo').getBoundingClientRect();wgo(e.clientX-r.left<r.width*.3?-1:1);
+});
+{let tx=0,ty=0;
+ $('#zwo').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+ $('#zwo').addEventListener('touchend',e=>{
+   const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+   if(Math.max(Math.abs(dx),Math.abs(dy))<45)return;
+   wsw=Date.now();wgo((Math.abs(dx)>Math.abs(dy)?dx:dy)<0?1:-1);
+ },{passive:true});}
+$('#zwo').addEventListener('wheel',e=>{
+  e.preventDefault();
+  if(Date.now()-wwh<650)return;
+  const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+  if(Math.abs(d)<8)return;
+  wwh=Date.now();wgo(d>0?1:-1);
+},{passive:false});
+document.addEventListener('keydown',e=>{
+  if(!$('#zwo').classList.contains('on'))return;
+  e.stopPropagation();
+  if(e.key==='Escape')wclose();
+  else if(['ArrowRight','ArrowDown',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();wgo(1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();wgo(-1)}
+},true);
+function renderW(){
+  const W=wstats(),st=$('#zws');
+  $('#wyl').textContent=Y;
+  if(!wseen()){
+    st.innerHTML=`<div class="wh0"><small>Zula Wrapped</small><b>${Y}</b><h2>Tu año en juegos</h2><p>Horas, géneros, sagas y tu juego más jugado de ${Y}. Ábrelo y deja que te cuente cómo ha ido el año.</p><button class="btn" id="wgo">▶ Ver mi Wrapped</button></div>`;
+    $('#wgo').onclick=wopen;return;
+  }
+  const tl=(c,k,b,cl='')=>`<div class="wtl ${cl}" style="--c1:${c[0]};--c2:${c[1]}${c[2]?';--ink:'+c[2]:''}"><div class="zwk">${k}</div>${b}</div>`,
+    hasH=W.tot>0,T=[];
+  if(!W.P.length)T.push(tl(['#ff3d9a','#2a0a3d'],'Vaya…','<div class="wnm">Este año todavía no has jugado a nada.</div>','w2'));
+  else{
+    T.push(tl(['#ff7a1a','#7a1030'],'Tiempo total',hasH?`<div class="wnum">${fh(W.tot)}</div><p>${(W.tot/24).toLocaleString('es-ES',{maximumFractionDigits:1})} días · unas ${Math.round(W.tot/2).toLocaleString('es-ES')} películas de 2 horas</p>`:'<div class="wnm">Sin horas registradas</div><p>Añade el tiempo de juego a tus juegos.</p>'));
+    T.push(tl(['#7a2cf0','#1a0b3d'],'Juegos jugados',`<div class="wnum">${W.P.length}</div><p>${wn(W.done,'completado','completados')} · ${wn(W.drop,'dropeado','dropeados')} · ${W.play} en marcha</p>`));
+    if(W.gen[0])T.push(tl(['#ffd23f','#ff7a1a','#1a1200'],'Género más jugado',`<div class="wnm">${esc(W.gen[0].name)}</div><p>${hasH?fh(W.gen[0].h)+' · ':''}${wn(W.gen[0].n,'juego','juegos')}</p>`));
+    if(W.top)T.push(tl(['#1ed7c0','#0b3a4a','#031a1f'],'Juego más jugado',`<div class="wrow"><div class="wcw"><div class="cov">${cv(W.top.c,W.top.t)}</div><span class="wcr">👑</span></div><div><div class="wnm">${esc(W.top.t)}</div><p>${fh(HR(W.top))} · ${Math.round(HR(W.top)/W.tot*100)}% del año</p></div></div>`));
+    if(W.saga)T.push(tl(['#e63e6d','#3a0a2a'],'Saga del año',`<div class="wnm">${esc(W.saga.name)}</div><p>${hasH&&W.saga.h>0?fh(W.saga.h)+' jugando a esta saga · ':''}${wn(W.saga.games.length,'juego','juegos')}</p>`));
+    if(W.avg!=null)T.push(tl(['#ff5fa2','#5a0a3a'],'Nota media',`<div class="wnum">${W.avg}</div><p>${W.best?'Lo mejor: '+esc(W.best.t)+' ('+W.best.nt+')':''}</p>`));
+    if(W.plat[0])T.push(tl(['#2e2e3a','#0d0d14'],'Plataforma del año',`<div class="wnm">${esc(W.plat[0].name)}</div><p>${wn(W.plat[0].n,'juego','juegos')}${hasH?' · '+fh(W.plat[0].h):''}</p>`));
+    const au=waura(W);if(au)T.push(tl(['#c4ff3d','#1db954','#0d2b00'],'Aura gamer',`<div class="wnm">${esc(au)}</div>`));
+    if(W.top5.length>1)T.push(tl(['#5b8cff','#1a1f5c'],hasH?'Top 5 más jugados':'Top 5 mejor valorados',`<div class="zwtop">${W.top5.map((g,i)=>`<div class="zwli"><em>${i+1}</em><div class="cov">${cv(g.c,g.t)}</div><span>${esc(g.t)}</span><b>${hasH?fh(HR(g)):g.nt}</b></div>`).join('')}</div>`,'w2'));
+  }
+  st.innerHTML=`<div class="wsh"><div><small>Zula Wrapped · resumen</small><h2>${Y}</h2></div><button class="btn" id="wre">↻ Volver a ver</button></div><div class="wbento">${T.join('')}</div>`;
+  $('#wre').onclick=wopen;
+}
+
 /* Debug */
 function demo(){
   const N=['Hades II','Clair Obscur: Expedition 33','Hollow Knight: Silksong','Mario Kart World','Split Fiction','Astro Bot','Balatro','Blue Prince','It Takes Two','Peak','Celeste','Stardew Valley'],
    P=['PC','PS5','Switch 2','Switch 2','PS5','PS5','PC','PC','PS5','PC','Switch 2','PC'],T=[96,94,92,78,88,90,85,81,84,66,97,45];
   const GE=['roguelike','RPG','rpg','Carreras','Cooperativo','Plataformas','RogueLike','Puzle','cooperativo','rPG','plataformas','Simulación'];
-  const G=N.map((t,i)=>({id:'d'+i,y:Y,t,c:'',st:i===11?'drop':i===9?'play':'done',nt:T[i],pf:P[i],n:'',ge:gnorm(GE[i]),lz:i%3!==2,fr:[3,4,8,9,10].includes(i)}));
+  const G=N.map((t,i)=>({id:'d'+i,y:Y,t,c:'',st:i===11?'drop':i===9?'play':'done',nt:T[i],h:[88,64,41,35,12,28,120,19,14,52,9,208][i],pf:P[i],n:'',ge:gnorm(GE[i]),lz:i%3!==2,fr:[3,4,8,9,10].includes(i)}));
   ['Silent Hill f','Metroid Prime 4','Resident Evil Requiem'].forEach((t,i)=>G.push({id:'p'+i,y:Y,t,c:'',st:'pend',nt:'',pf:['PS5','Switch 2','PC'][i],n:'',lz:true,fr:false,ps:Date.now()}));
+  [['Grand Theft Auto III',32,85],['Grand Theft Auto: Vice City',24,90],['Grand Theft Auto IV',41,88],['Hollow Knight',30,93]].forEach(([t,h,nt],i)=>G.push({id:'g'+i,y:Y,t,c:'',st:'done',nt,h,pf:i===3?'PC':'PS5',n:'',ge:i===3?'metroidvania':'acción',lz:false,fr:false}));
   G.push({id:'p3',y:Y-1,t:'Disco Elysium',c:'',st:'pend',nt:'',pf:'PC',n:'',lz:false,fr:false,ps:Date.now()-8*30.44*864e5});
   {const NM=['Elden Ring','Hades','Cuphead','Hollow Knight','Outer Wilds','Disco Elysium','Sekiro','Hi-Fi Rush','Forza Horizon 5','Dave the Diver','Cyberpunk 2077','God of War Ragnarök','Tunic','Return of the Obra Dinn','Inscryption','Pizza Tower','Spider-Man 2','Alan Wake 2','Baldur\'s Gate 3','Sea of Stars','Metaphor: ReFantazio','Hi-Fi Rush 2','Dredge','Lies of P','Super Mario Odyssey','Animal Crossing','Portal 2','Doom Eternal','Persona 5 Royal','Ori and the Will of the Wisps','Tetris Effect','Resident Evil 4','Gran Turismo 7','Hogwarts Legacy','Ghost of Tsushima','Death Stranding','Little Nightmares II','Slay the Spire','Monster Hunter Rise','Fez','A Plague Tale','Bloodborne','Control','Ratchet & Clank','Katana Zero','Vampire Survivors','Untitled Goose Game','Mario Wonder','Zelda Tears of the Kingdom','Hogwarts Mystery'],
    GG=['RPG','Roguelike','Plataformas','Aventura','Carreras','Terror','Cooperativo','Puzle','Shooter','Simulación','Acción','Metroidvania'],PP=['PC','PS5','Switch','Switch 2','PS4','Xbox Series'];
-   NM.forEach((t,i)=>{const y=2024+(i%Math.max(1,Y-2024));if(y>=Y)return;G.push({id:'o'+i,y,t,c:'',st:i%11===0?'drop':i%13===0?'pend':'done',nt:i%13===0?'':40+(i*7)%61,pf:PP[i%PP.length],n:'demo',ge:i%17===0?'':gnorm(GG[i%GG.length]),lz:i%4===0,fr:i%5===0,ps:Date.now()})})}
+   NM.forEach((t,i)=>{const y=2024+(i%Math.max(1,Y-2024));if(y>=Y)return;G.push({id:'o'+i,y,t,c:'',st:i%11===0?'drop':i%13===0?'pend':'done',nt:i%13===0?'':40+(i*7)%61,h:i%13===0?'':i===18?312:10+(i*53)%190,pf:PP[i%PP.length],n:'demo',ge:i%17===0?'':gnorm(GG[i%GG.length]),lz:i%4===0,fr:i%5===0,ps:Date.now()})})}
   const tiers=['S','A','B','C','D'].map((n,i)=>({id:'dt'+i,n,c:TC[i],items:[]}));
   [['d10','d0','d1'],['d2','d5','d6'],['d3','d4','d7'],['d8'],['d9']].forEach((l,i)=>tiers[i].items=l);
   const rel=[['The Witcher 4','05-12','PC'],['Wolverine','09-15','PS5'],['Judas','11-03','PC']].map(([t,d,p],i)=>({id:'r'+i,t,c:'',d:(Y+1)+'-'+d,p,n:'',ge:''}));
-  return {games:G,rel,tiers,th:REAL?REAL.th:undefined,yr:Y,yd:{},zv:{}};
+  return {games:G,rel,tiers,th:REAL?REAL.th:undefined,yr:Y,yd:{},zv:{},wv:{}};
 }
 function dbgRefresh(){renderBl();renderCal();renderTl()}
 function dbgOn(){
@@ -1124,6 +1357,8 @@ $('#d-lk').onclick=()=>{tlTest=true;go('tl');renderTl()};
 $('#d-rs').onclick=()=>{S=demo();zs='intro';go('bl');dbgRefresh();toast('Demo reiniciada.')};
 $('#d-sk').onclick=()=>{S.yd[Y]=true;dbgRefresh();go('tl');toast('Tier list completada (debug).')};
 $('#d-zu').onclick=()=>{S.yd[Y]=true;renderBl();go('zu')};
+$('#d-zw').onclick=()=>{S.yd[Y]=true;S.wv={};renderBl();go('zw')};
+$('#d-zr').onclick=()=>{S.yd[Y]=true;S.wv={[Y]:{seen:true}};renderBl();go('zw')};
 
 /* Atajos */
 document.addEventListener('keydown',e=>{
@@ -1142,6 +1377,7 @@ if(location.hash==='#tierlist')go('tl');
 if(location.hash==='#ruleta')go('ru');
 if(location.hash==='#temas')go('tm');
 if(location.hash==='#zula')go('zu');
+if(location.hash==='#wrapped')go('zw');
 renderBl();renderCal();
 </script>
 </body>
