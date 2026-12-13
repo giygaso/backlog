@@ -6,7 +6,7 @@
 <title>Jueguiños 🧌</title>
 <meta name="claude:search" content="Panel para gestionar el backlog de videojuegos por años (de 2024 en adelante), calendario de lanzamientos y tier list personalizable con carátulas pegadas o subidas, estadísticas de progreso, prioridades y un calendario mensual de lanzamientos separado. Diseño de app oscura con barra lateral, estilo Steam, Backloggd o Notion.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Cinzel:wght@600;700;900&family=Yellowtail&family=Limelight&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Cinzel:wght@600;700;900&family=Cinzel+Decorative:wght@700;900&family=Bungee&family=Yellowtail&family=Limelight&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0a0812;--s1:#131021;--s2:#1b1730;--bd:#2b2447;--tx:#ece9f7;--mu:#9188b0;--ac:#9061f9;--ac2:#c084fc;--ok:#4cc380;--wa:#f0a843;--rd:#f26b61;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -498,6 +498,20 @@ dialog .bad,.drop.bad{border-color:var(--rd)!important;box-shadow:0 0 0 3px colo
 .wtl .wcw{position:relative;width:74px;flex:none;margin-top:12px}.wtl .wcw .cov{width:100%;border:2px solid #fff}
 .wtl .wcr{position:absolute;top:-20px;left:50%;transform:translateX(-50%) rotate(-14deg);font-size:28px;filter:drop-shadow(0 3px 6px #0008)}
 .wtl .zwli{font-size:15px}.wtl .zwli em{font-size:22px}
+
+/* ===== Fuentes propias: Zula Awards y Zula Wrapped ===== */
+#nvz{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-weight:900;letter-spacing:.05em;font-size:13px}
+#nvw{font-family:Bungee,"Space Grotesk",Impact,sans-serif;font-weight:400;letter-spacing:.03em;font-size:13px;color:#3dffa0;background:linear-gradient(90deg,#1db95433,#7a2cf022,transparent)}
+#nvw.on{box-shadow:inset 3px 0 #1db954}
+.zt{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-weight:900}
+.zyr{font-family:"Cinzel Decorative",Cinzel,serif}
+.zwbig,.wh0 b,.wsh h2,.wtl .wnum{font-family:Bungee,"Space Grotesk",Impact,sans-serif;font-weight:400}
+.zwbig{font-size:clamp(52px,min(16vw,22vh),160px);letter-spacing:-.01em}
+.wh0 b{font-size:clamp(56px,13vw,130px);letter-spacing:-.01em}
+.wsh h2{font-size:40px}
+.zwk,.wh0 small,.wsh small{font-family:Bungee,"Space Grotesk",sans-serif;font-weight:400;letter-spacing:.08em;font-size:12px}
+.wtl .wnum{font-size:clamp(34px,5vw,52px);letter-spacing:0}
+.dbgl{opacity:.55;font-size:12px}.dbgl:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -509,14 +523,15 @@ dialog .bad,.drop.bad{border-color:var(--rd)!important;box-shadow:0 0 0 3px colo
   <button class="nv" data-v="al">Todos los juegos <b id="na">0</b></button>
   <button class="nv" data-v="ca">Calendario de lanzamientos <b id="nr">0</b></button>
   <button class="nv" data-v="tl">Tier list</button>
-  <button class="nv zg hide" id="nvz" data-v="zu">🏆 Zula Awards <span id="zyl"></span></button>
-  <button class="nv zg hide" id="nvw" data-v="zw">🎧 Zula Wrapped <span id="wyl"></span></button>
+  <button class="nv zg hide" id="nvz" data-v="zu">Zula Awards <span id="zyl"></span></button>
+  <button class="nv zg hide" id="nvw" data-v="zw">Zula Wrapped <span id="wyl"></span></button>
   <button class="nv" data-v="ru">Ruleta de pendientes</button>
   <button class="nv" data-v="tm">Temas</button>
   <div class="sp"></div>
   
-  <button class="nv tool" id="dbgb">🛠 Debug</button>
+  <button class="nv tool hide" id="dbgb">🛠 Debug</button>
   <button class="nv tool" id="bk">Copia de seguridad</button>
+  <button class="nv tool dbgl" id="dbgl">Iniciar sesión como debug</button>
 </aside>
 <main>
 <section id="bl">
@@ -633,6 +648,7 @@ dialog .bad,.drop.bad{border-color:var(--rd)!important;box-shadow:0 0 0 3px colo
   <div class="acts"><button class="btn sm" id="t-up" type="button">Subir</button><button class="btn sm" id="t-dn" type="button">Bajar</button><button class="btn d" id="t-del" type="button">Eliminar</button><button class="btn" id="t-cn" type="button">Cancelar</button><button class="btn p" id="t-sv" type="button">Guardar</button></div>
 </dialog>
 <dialog id="mvd"><h3 id="mvt"></h3><div class="mvb" id="mvb"></div><div class="acts"><button class="btn" id="mv-cn">Cerrar</button></div></dialog>
+<dialog id="pwd"><h3>Iniciar sesión como debug</h3><label>Contraseña</label><input type="password" id="pwi" autocomplete="off"><div class="acts"><button class="btn" id="pwc" type="button">Cancelar</button><button class="btn p" id="pwo" type="button">Entrar</button></div></dialog>
 <div id="dbg" class="hide"><b>🛠 DEBUG</b><span style="font-size:12px;opacity:.8">datos de prueba · no se guarda nada</span><button class="btn sm" id="d-lk">Probar bloqueo</button><button class="btn sm" id="d-sk">Completar tier list</button><button class="btn sm" id="d-zu">Ir a Zula Awards</button><button class="btn sm" id="d-zw">Zula Wrapped (nuevo)</button><button class="btn sm" id="d-zr">Zula Wrapped (ya visto)</button><button class="btn sm" id="d-rs">Reiniciar demo</button><button class="btn sm" id="d-ex">Salir</button></div>
 <div id="zwo"><div class="zwb" id="zwb"></div><button class="zwx" id="zwx" aria-label="Cerrar">✕</button><div class="zwsl" id="zwsl"></div></div>
 <button id="zmenu" class="hide">☰ Menú</button>
@@ -922,7 +938,7 @@ function renderTl(){
   if(tlLock())return;
   const ro=TDONE(),all=Object.fromEntries(S.games.map(g=>[g.id,g])),by=Object.fromEntries(S.games.filter(g=>(g.y||2027)===Y).map(g=>[g.id,g])),placed=new Set();
   ['#tRs','#tAdd','#tDone','#poolpn'].forEach(q=>$(q).classList.toggle('hide',ro));
-  $('#tlbn').innerHTML=ro?`<div class="pn zban"><span>🏆 Tier list de ${Y} completada y bloqueada. ${LOCK()?'Zula Awards sellados: año concluido.':''}</span>${LOCK()?'':'<button class="btn p" id="gZ">Ir a los Zula Awards</button>'}<button class="btn" id="gW">🎧 Zula Wrapped</button></div>`:'';
+  $('#tlbn').innerHTML=ro?`<div class="pn zban"><span>🏆 Tier list de ${Y} completada y bloqueada. ${LOCK()?'Zula Awards sellados: año concluido.':''}</span>${LOCK()?'':'<button class="btn p" id="gZ">Ir a los Zula Awards</button>'}<button class="btn" id="gW">Zula Wrapped</button></div>`:'';
   const gz=$('#gZ');if(gz)gz.onclick=()=>go('zu');const gw=$('#gW');if(gw)gw.onclick=()=>go('zw');
   $('#tiers').innerHTML=S.tiers.map(t=>{
     t.items=t.items.filter(id=>all[id]&&!placed.has(id));t.items.forEach(id=>placed.add(id));
@@ -1165,12 +1181,12 @@ function renderZ(){
     $('#zbk').onclick=()=>{zs=i?i-1:'intro';renderZ()};
     $('#znx').onclick=()=>{const g=L.find(x=>x.id===V[c.k]);if(!g)return nxt();zflash(g,c,nxt)};
   }else{
-    st.innerHTML=`<div class="zhd"><small>${dn?'Votos sellados 🔒':'Último paso'}</small><h2 class="zg-t">${dn?'Los ganadores de '+Y:'Revisa tus votos'}</h2></div><div class="zwin">${C.map((c,j)=>{const g=c.L.find(x=>x.id===V[c.k]);return `<div class="zw" style="--d:${(j*.3).toFixed(2)}s"><em>${c.i} ${esc(c.t)}</em><div class="cov">${g?cv(g.c,g.t):'<div class="ph" style="--h:40">—</div>'}</div><b>${g?esc(g.t):'Sin voto'}</b></div>`}).join('')}</div>${dn?'':'<div class="zac"><button class="zb gh" id="zbk">‹ Volver a votar</button><button class="zb" id="zse">🏆 Sellar los Zula Awards</button></div>'}<p class="zfn">${dn?'Año '+Y+' concluido. Todo queda en modo solo lectura.':'Al sellar, el año quedará bloqueado y no podrás editar nada.'}</p>`;
+    st.innerHTML=`<div class="zhd"><small>${dn?'Votos sellados 🔒':'Último paso'}</small><h2 class="zg-t">${dn?'Los ganadores de '+Y:'Revisa tus votos'}</h2></div><div class="zwin">${C.map((c,j)=>{const g=c.L.find(x=>x.id===V[c.k]);return `<div class="zw" style="--d:${(j*.3).toFixed(2)}s"><em>${c.i} ${esc(c.t)}</em><div class="cov">${g?cv(g.c,g.t):'<div class="ph" style="--h:40">—</div>'}</div><b>${g?esc(g.t):'Sin voto'}</b></div>`}).join('')}</div>${dn?'':'<div class="zac"><button class="zb gh" id="zbk">‹ Volver a votar</button><button class="zb" id="zse">Sellar los Zula Awards</button></div>'}<p class="zfn">${dn?'Año '+Y+' concluido. Todo queda en modo solo lectura.':'Al sellar, el año quedará bloqueado y no podrás editar nada.'}</p>`;
     if(!dn){
       $('#zbk').onclick=()=>{zs=N-1;renderZ()};
       $('#zse').onclick=()=>{
         const b=$('#zse');
-        if(!b.dataset.s){b.dataset.s=1;b.textContent='¿Seguro? Ya no se podrá cambiar';setTimeout(()=>{delete b.dataset.s;b.textContent='🏆 Sellar los Zula Awards'},3000);return}
+        if(!b.dataset.s){b.dataset.s=1;b.textContent='¿Seguro? Ya no se podrá cambiar';setTimeout(()=>{delete b.dataset.s;b.textContent='Sellar los Zula Awards'},3000);return}
         V.ck=C.map(c=>c.k);V.done=true;V.at=Date.now();save();confetti();setTimeout(confetti,900);renderBl();renderZ();toast('Zula Awards '+Y+' sellados. Año concluido 🔒');
       };
     }
@@ -1352,6 +1368,13 @@ function dbgOff(){
   go('bl');dbgRefresh();toast('Has salido del modo debug.');
 }
 $('#dbgb').onclick=()=>DBG?dbgOff():dbgOn();
+$('#dbgl').onclick=()=>{$('#pwi').value='';$('#pwd').showModal();$('#pwi').focus()};
+const pwTry=()=>{
+  if($('#pwi').value==='8396'){$('#pwd').close();$('#dbgl').classList.add('hide');$('#dbgb').classList.remove('hide');toast('Sesión de debug iniciada. Ya tienes el botón Debug en el menú.')}
+  else{$('#pwi').value='';$('#pwi').focus();toast('Contraseña incorrecta.')}
+};
+$('#pwo').onclick=pwTry;$('#pwc').onclick=()=>$('#pwd').close();
+$('#pwi').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pwTry()}};
 $('#d-ex').onclick=dbgOff;
 $('#d-lk').onclick=()=>{tlTest=true;go('tl');renderTl()};
 $('#d-rs').onclick=()=>{S=demo();zs='intro';go('bl');dbgRefresh();toast('Demo reiniciada.')};
